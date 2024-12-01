@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于暗通道先验与引导滤波技术的图像去雾系统</title>
+    <link rel="stylesheet" href="../static/css/system.css">
+</head>
+
+<body>
+
+<!-- 顶部导航栏 -->
+<nav class="navbar">
+    <div class="navbar-title">
+        <span>基于 暗通道先验 与 引导滤波技术 实现的图像去雾系统</span>
+    </div>
+    <div class="navbar-buttons">
+        <a href="{{url_for('index')}}" class="logout-link">返回</a>
+    </div>
+</nav>
+
+<!-- 中间按钮部分 -->
+<div class="button-container">
+    <input type="button" value="上传图片" onclick="uploadImage()">
+    <input type="button" value="重置图片" onclick="resetImage()">
+    <input type="button" value="开始处理" onclick="startDetection()">
+</div>
+
+<!-- 图像显示区域 -->
+<div class="image-container">
+    <div>
+        <img id="original-image" src="" alt="">
+        <h3 class="button-container-text">原始图像</h3>
+    </div>
+    <div>
+        <img id="processed-image" src="" alt="">
+        <h3 class="button-container-text">处理后的图像</h3>
+    </div>
+</div>
+
+<!-- 上传图片表单 -->
+<form id="upload-form" style="display:none;" enctype="multipart/form-data">
+    <input type="file" name="image" id="file-input" accept="image/*">
+</form>
+
+<script>
+    // 上传图片函数,后缀为.tif的图像无法在浏览器上显示
+    function uploadImage() {
+        const fileInput = document.getElementById('file-input');
+        fileInput.click();
+        fileInput.onchange = function (e) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = document.getElementById('original-image');
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+    }
+
+    // 重置图片
+    function resetImage() {
+        document.getElementById('original-image').src = '';
+        document.getElementById('processed-image').src = '';
+    }
+
+    // 开始检测函数
+    function startDetection() {
+        const fileInput = document.getElementById('file-input');
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+
+        // 发送图像文件到后端进行处理
+        fetch('/detect', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // 获取处理后的图像的 Base64 数据
+                    const base64Image = data.processed_image_base64;
+
+                    // 更新处理后的图像显示
+                    document.getElementById('processed-image').src = 'data:image/jpeg;base64,' + base64Image;
+                } else {
+                    alert('检测失败了呀, 请检查是否正确上传了图像哟!');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                //图像名字不能有中文
+                alert('好像发生了错误呢, 请重新上传图像哦!');
+            });
+    }
+</script>
+
+
+</body>
+</html>

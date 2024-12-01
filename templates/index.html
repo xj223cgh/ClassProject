@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/index.css">
+    <!-- Flask 模板引擎引用静态资源 -->
+    <!-- <link rel="stylesheet" href=" {{ url_for('static' , filename='css/index.css') }} ">-->
+    <title>基于暗通道先验与引导滤波技术的图像去雾系统</title>
+</head>
+
+<body>
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="navbar-title">
+        <span>基于暗通道先验与引导滤波技术的图像去雾系统</span>
+    </div>
+    <div><input type="button"></div>
+    <div class="navbar-buttons">
+        <span>信计223陈国慧</span>
+        <span style="margin-left: 20px;">信计223王志豪</span>
+    </div>
+</nav>
+
+<!-- 开始使用（超链接） -->
+<section class="slider">
+    <div class="start-section">
+        <a href="{{ url_for('system') }}" class="start-button">开始使用</a>
+        <p class="description">点击"开始使用"，体验我们系统的强大功能。</p>
+    </div>
+</section>
+
+<!-- 功能展示区 -->
+<section class="features">
+
+    <div class="feature-box1">
+        <img src="../static/img/logo.png" alt="功能1图标">
+        <h3>超简单</h3>
+        <p>系统操作就跟喝水一样简单。</p>
+    </div>
+
+
+    <div class="feature-box2">
+        <img src="../static/img/logo.png" alt="功能2图标">
+        <h3>超好用</h3>
+        <p>功能完全像为你量身定制一样。</p>
+    </div>
+    <div class="feature-box3">
+        <img src="../static/img/logo.png" alt="功能3图标">
+        <h3>分分钟上手</h3>
+        <p>只要敢试，没啥能难倒你的！</p>
+    </div>
+</section>
+
+
+<!-- 页脚 -->
+<footer>
+    <p>&copy; 2024 数字图像处理课程设计</p>
+</footer>
+
+
+</body>
+
+</html>

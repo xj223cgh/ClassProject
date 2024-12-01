@@ -1,0 +1,121 @@
+/* 通用样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #333;
+}
+
+/* 导航栏整体样式 */
+.navbar {
+    background-color: #0056b3;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+}
+
+/* 导航栏标题 */
+.navbar-title span {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* 导航栏左边文字样式 */
+.nav-links span {
+    color: white;
+    font-size: 22px;
+}
+
+/* 导航栏右边文字样式 */
+.navbar-buttons span {
+    color: white;
+    font-size: 22px;
+}
+
+/* 开始使用部分样式 */
+.slider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 300px;
+    background-color: white;
+    margin-top: 30px;
+}
+
+.start-section {
+    text-align: center;
+    background-color: white;
+}
+
+.start-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #0056b3;
+    color: #e9ecef;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 22px;
+    margin-bottom: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.start-button:hover {
+    background-color: #89b8ff;
+    transform: scale(1.05); /* 鼠标悬停时稍微放大按钮 */
+}
+
+
+.description {
+    font-size: 18px;
+    color: black;
+}
+
+/* 功能展示区样式 */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 0;
+    margin-top: 10px;
+}
+
+.feature-box1, .feature-box2, .feature-box3 {
+    text-align: center;
+    width: 300px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.feature-box1 img, .feature-box2 img, .feature-box3 img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+.feature-box1 h3, .feature-box2 h3, .feature-box3 h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.feature-box1 p, .feature-box2 p, .feature-box3 p {
+    font-size: 16px;
+}
+
+/* 页脚样式 */
+footer {
+    background-color: #0056b3;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+    margin-bottom: 0;
+}
