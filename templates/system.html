@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>基于暗通道先验与引导滤波技术的图像去雾系统</title>
+    <title>基于python的图像去雾系统的设计与实现</title>
     <link rel="stylesheet" href="../static/css/system.css">
 </head>
 
@@ -13,10 +13,10 @@
 <!-- 顶部导航栏 -->
 <nav class="navbar">
     <div class="navbar-title">
-        <span>基于 暗通道先验 与 引导滤波技术 实现的图像去雾系统</span>
+        <span>欢迎使用-基于python的图像去雾系统</span>
     </div>
     <div class="navbar-buttons">
-        <a href="{{url_for('index')}}" class="logout-link">返回</a>
+        <a href="{{ url_for('index') }}" class="logout-link">返回</a>
     </div>
 </nav>
 
@@ -38,6 +38,7 @@
         <h3 class="button-container-text">处理后的图像</h3>
     </div>
 </div>
+
 
 <!-- 上传图片表单 -->
 <form id="upload-form" style="display:none;" enctype="multipart/form-data">
@@ -66,7 +67,7 @@
         document.getElementById('processed-image').src = '';
     }
 
-    // 开始检测函数
+    // 开始处理函数
     function startDetection() {
         const fileInput = document.getElementById('file-input');
         const formData = new FormData();
@@ -86,13 +87,13 @@
                     // 更新处理后的图像显示
                     document.getElementById('processed-image').src = 'data:image/jpeg;base64,' + base64Image;
                 } else {
-                    alert('检测失败了呀, 请检查是否正确上传了图像哟!');
+                    alert('操作失败, 请检查是否正确上传了图像!');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
                 //图像名字不能有中文
-                alert('好像发生了错误呢, 请重新上传图像哦!');
+                alert('好像发生了错误, 请重新上传图像!');
             });
     }
 </script>

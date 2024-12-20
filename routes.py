@@ -6,7 +6,7 @@ from flask import Flask, render_template, request, jsonify
 
 from deHaze import deHaze
 
-# 创建 Flask 应用
+# 创建 Flask 实例
 app = Flask(__name__)
 
 # 设置上传文件夹路径
@@ -47,7 +47,7 @@ def system():
 def detect():
     # 图像接收判断
     if 'image' not in request.files:
-        return jsonify({'status': 'error', 'message': 'No image file found'}), 400
+        return jsonify({'status': 'error', 'message': '上传的文件不是图片格式'}), 400
 
     image_file = request.files['image']
 
@@ -59,10 +59,8 @@ def detect():
         # 保存上传的图像文件
         image_file.save(filepath)
 
-        # 调用图像处理的方法
+        # 调用process_image方法
         processed_image_base64 = process_image(filepath)
-
-        # 保存处理后的图像
 
         # 返回处理后的图像的 Base64 字符串
         return jsonify({'status': 'success', 'processed_image_base64': processed_image_base64})
@@ -79,8 +77,8 @@ def process_image(image_path):
     if img is None:
         return jsonify({'status': 'error', 'message': '无效的图像文件'}), 400
 
-    # 调用图像处理的函数
-    result_image = deHaze(img / 255.0) * 255
+    # 调用图像处理的自定义函数(输入RGB图像要求值的范围在[0,1]，数值更稳定，避免某些计算中的溢出或精度损失问题)
+    result_image = deHaze(img / 255.0, bGamma=True) * 255
 
     # 生成处理后图像的文件名
     processed_image_filename = "processed_" + os.path.basename(image_path)
