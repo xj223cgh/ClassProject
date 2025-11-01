@@ -110,7 +110,7 @@ body {
     font-size: 16px;
 }
 
-/* 页脚样式 */
+/* 页脚样式 - 固定在底部 */
 footer {
     background-color: #0056b3;
     color: white;
@@ -118,4 +118,9 @@ footer {
     padding: 20px;
     margin-top: 25px;
     margin-bottom: 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
 }
